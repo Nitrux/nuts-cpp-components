@@ -791,7 +791,7 @@ REQUIRED_PARAMS=(
     "rcupdate.rcu_expedited=1"
     "slab_nomerge"
     "usbcore.autosuspend=-1"
-    "vdso32=0"
+    "vdso32=1"
     "vsyscall=none"
     "vt.global_cursor_default=0"
     "xhci_hcd.quirks=270336"
