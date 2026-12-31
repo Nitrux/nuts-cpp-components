@@ -217,7 +217,8 @@ install_vicinae_latest() {
 }
 
 get_gpu_manufacturer() {
-    if lspci -d 10de: -n -k 2>/dev/null | grep -qE "0300|0302"; then
+    local devices
+    if devices=$(lspci -d 10de: -n -k 2>/dev/null) && grep -qE "0300|0302" <<< "$devices"; then
         echo "NVIDIA"
         return 0
     fi
@@ -766,7 +767,6 @@ REQUIRED_PARAMS=(
     "amdgpu.cik_support=1"
     "amdgpu.ppfeaturemask=0xffffffff"
     "amdgpu.si_support=1"
-    "amdgpu.vm_update_mode=3"
     "apparmor=1"
     "audit=0"
     "fsck.mode=skip"
